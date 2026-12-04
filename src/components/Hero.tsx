@@ -7,7 +7,7 @@ import { SpotlightCursor } from "@/components/ui/spotlight-cursor";
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
 /** Fração da altura da tela rolada para o título trocar por completo. */
-export const SWAP_VH = 0.35;
+export const SWAP_VH = 0.1;
 
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 
@@ -148,6 +148,26 @@ export function Hero() {
         {/* Leitores de tela leem a frase completa */}
         <span className="sr-only">Advogados especializados em Salvador</span>
       </motion.h1>
+
+      {/* Indicador de rolagem (sem texto): contorno de mouse com a "roda" descendo.
+          Fica visível até a seção 2 subir e cobrir o hero. */}
+      <motion.div
+        aria-hidden
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.6, delay: 1, ease: EASE_OUT }}
+        className="pointer-events-none absolute inset-x-0 bottom-[max(2rem,env(safe-area-inset-bottom))] flex justify-center"
+      >
+        <div
+          className="flex h-11 w-7 justify-center rounded-full border-2 border-white/60 pt-2"
+        >
+          <motion.span
+            className="block h-2 w-1 rounded-full bg-gold"
+            animate={reduce ? undefined : { y: [0, 12], opacity: [1, 0] }}
+            transition={{ duration: 1.4, ease: "easeIn", repeat: Infinity, repeatDelay: 0.3 }}
+          />
+        </div>
+      </motion.div>
     </section>
   );
 }
