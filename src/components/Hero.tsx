@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { SpotlightCursor } from "@/components/ui/spotlight-cursor";
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
@@ -103,6 +104,11 @@ export function Hero() {
       <div
         aria-hidden
         className="absolute inset-x-0 bottom-0 -z-10 h-1/4 bg-gradient-to-t from-ink to-transparent"
+      />
+      {/* Brilho dourado que segue o cursor (só no hero, só com mouse) */}
+      <SpotlightCursor
+        className="-z-[5]"
+        config={{ color: "#EDAD25", radius: 280, brightness: 0.18 }}
       />
 
       <motion.h1
