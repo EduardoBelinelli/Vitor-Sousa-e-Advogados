@@ -3,8 +3,7 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { motion } from "motion/react";
-import { nav, site, whatsappLink } from "@/lib/site";
-import { LogoMark } from "./LogoMark";
+import { nav, whatsappLink } from "@/lib/site";
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -54,19 +53,7 @@ export function Header() {
         open ? "bg-ink/95 backdrop-blur-xl lg:bg-transparent lg:backdrop-blur-none" : "bg-transparent"
       }`}
     >
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
-        <a href="#topo" className="flex shrink-0 items-center gap-3 whitespace-nowrap" aria-label={site.name}>
-          <LogoMark />
-          <span className="flex flex-col leading-none">
-            <span className="font-heading text-xl font-semibold text-white">
-              {site.name}
-            </span>
-            <span className="mt-1 text-[0.62rem] font-semibold uppercase tracking-[0.4em] text-gold">
-              {site.suffix}
-            </span>
-          </span>
-        </a>
-
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-end px-6 lg:justify-center">
         <nav className="hidden items-center gap-1 rounded-full border border-white/10 bg-ink/75 p-1 shadow-lg shadow-black/20 backdrop-blur-xl lg:flex" aria-label="Principal">
           {nav.map((item) => {
             const isActive = active === item.href;
@@ -94,25 +81,15 @@ export function Header() {
           })}
         </nav>
 
-        <div className="flex items-center gap-3">
-          <a
-            href={whatsappLink()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-gold hidden !px-5 !py-2.5 sm:inline-flex"
-          >
-            Agendar conversa
-          </a>
           <button
             type="button"
-            className="grid size-11 place-items-center rounded-full text-white lg:hidden"
+            className="grid size-11 place-items-center rounded-full border border-white/10 bg-ink/75 text-white backdrop-blur-xl lg:hidden"
             aria-label={open ? "Fechar menu" : "Abrir menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
           >
             {open ? <X size={22} /> : <Menu size={22} />}
           </button>
-        </div>
       </div>
 
       {/* Menu mobile */}
