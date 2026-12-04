@@ -49,8 +49,6 @@ export function Hero() {
   const bY = useTransform(q, [0.3, 0.9], ["60%", "0%"]);
   const bScaleY = useTransform(q, [0.3, 0.9], [0.45, 1]);
   const bBlur = useTransform(q, [0.35, 0.8], ["blur(6px)", "blur(0px)"]);
-  // Estátua: recua um pouco enquanto o título troca
-  const bgScale = useTransform(q, [0, 1], [1, 1.06]);
 
   // Vídeo só toca quando o hero está visível e o visitante aceita movimento
   useEffect(() => {
@@ -78,16 +76,16 @@ export function Hero() {
       ref={section}
       className="relative isolate flex h-[100svh] min-h-[32rem] items-center justify-center overflow-hidden bg-ink text-white"
     >
-      {/* Fundo: Dama da Justiça com movimento leve */}
-      <motion.div
+      {/* Fundo: Dama da Justiça (estático durante a troca do título) */}
+      <div
         aria-hidden
-        style={reduce ? undefined : { scale: bgScale }}
-        className="absolute inset-x-0 top-[22%] -z-20 h-[56%] will-change-transform [mask-image:linear-gradient(to_bottom,transparent,black_20%,black_80%,transparent)] sm:inset-0 sm:h-auto sm:[mask-image:none]"
+        className="absolute inset-0 -z-20 lg:bg-[radial-gradient(ellipse_at_50%_8%,#001118,#00080c_60%)]"
       >
+        {/* No desktop a imagem inteira cabe na tela, um pouco abaixo do topo,
+            para a ponta da espada aparecer; o fundo do contêiner imita o da imagem. */}
         <video
           ref={video}
-          className="size-full object-cover"
-          style={{ objectPosition: "50% 45%" }}
+          className="size-full object-cover object-[50%_45%] lg:object-contain lg:object-bottom lg:pt-[8vh]"
           src="/hero/justice.mp4"
           poster="/hero/justice.jpg"
           muted
@@ -96,7 +94,7 @@ export function Hero() {
           autoPlay={!reduce}
           preload="auto"
         />
-      </motion.div>
+      </div>
       {/* Escurece para o título ter contraste e as bordas se fundirem ao azul */}
       <div
         aria-hidden
